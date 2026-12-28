@@ -8,14 +8,13 @@ Each prompt is one trace, with a span for each model call and each tool call.
 
 ## Install
 
-Clone this repo. Then, from its folder:
+Try it for one run with `pi -e "git:github.com/sethyanow/pi-otel"`.
 
-```sh
-pnpm install
-pi install .
-```
+To load it every time, run `pi install git:github.com/sethyanow/pi-otel`.
 
-pi loads the extension from this folder and does not install its dependencies. `pi remove .` in the same folder removes it.
+Either way, pi clones the repo and installs its dependencies.
+
+To remove it, run `pi remove git:github.com/sethyanow/pi-otel`.
 
 ## Configure
 
