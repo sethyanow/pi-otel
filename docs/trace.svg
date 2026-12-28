@@ -1,38 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="168" viewBox="0 0 512 168" role="img" aria-labelledby="title description">
-  <title id="title">Example trace for one pi prompt</title>
-  <desc id="description">Under invoke_agent pi, a chat stub-model span precedes execute_tool bash and a second chat stub-model span.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="290" viewBox="0 0 800 290" role="img" aria-labelledby="title description">
+  <title id="title">pi-otel sends pi traces, logs and metrics to an OpenTelemetry receiver</title>
+  <desc id="description">A transit map. One line runs from pi to the pi-otel interchange. Three lines, traces, logs and metrics, leave it, join as OTLP and end at a large terminus labeled OpenTelemetry receiver.</desc>
   <style>
-    svg { font: 20px ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
-    .paper { fill: #f6f8fa; }
-    .prompt { fill: #242e3c; font-weight: bold; }
-    .branch { fill: none; stroke: #788594; stroke-width: 2; }
-    .model { fill: #126c76; }
-    .tool { fill: #a34415; }
-    @media (prefers-color-scheme: dark) {
-      .paper { fill: #161b22; }
-      .prompt { fill: #e6edf3; }
-      .branch { stroke: #8995a5; }
-      .model { fill: #70d5d1; }
-      .tool { fill: #ffab78; }
+    svg {
+      --paper: #f7f5f0;
+      --ink: #1c2430;
+      --session: #1c2430;
+      --traces: #cc7900;
+      --logs: #0f8f7e;
+      --metrics: #c2437a;
+      --stop: #ffffff;
+      --receiver: #2f4bb8;
+      font: 650 27px ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", "Noto Sans", Arial, sans-serif;
     }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --paper: #141a23;
+        --ink: #f0f4f9;
+        --session: #dfe6ef;
+        --traces: #ffb02e;
+        --logs: #3fd0ba;
+        --metrics: #ff86b5;
+        --stop: #141a23;
+        --receiver: #4a68dd;
+      }
+    }
+    text { fill: var(--ink); }
+    .centered { text-anchor: middle; }
+    .line { fill: none; stroke-width: 14; stroke-linejoin: round; }
+    .stop { fill: var(--stop); stroke: var(--ink); stroke-width: 7; }
+    .receiver text { fill: #ffffff; }
+    .receiver .name { font-size: 28px; font-weight: 700; }
   </style>
 
-  <rect class="paper" width="512" height="168" rx="8"/>
-  <path class="branch" d="M24 48V130Q24 138 32 138H40 M24 58Q24 66 32 66H40 M24 94Q24 102 32 102H40"/>
-  <g class="prompt">
-    <text x="18" y="37">invoke_agent pi</text>
-    <rect x="274" y="24" width="218" height="12" rx="3"/>
+  <rect width="800" height="290" rx="14" fill="var(--paper)"/>
+  <path class="line" stroke="var(--session)" d="M64 196H122L173 145H226"/>
+  <path class="line" stroke="var(--traces)" d="M226 85H368L412 129H560"/>
+  <path class="line" stroke="var(--logs)" d="M226 145H560"/>
+  <path class="line" stroke="var(--metrics)" d="M226 205H368L412 161H560"/>
+
+  <g>
+    <circle class="stop" cx="64" cy="196" r="38"/>
+    <path transform="translate(42 173) scale(.44)" d="M6 31C6 16 16 8 30 8H95V25H76V69C76 77 79 80 84 80C88 80 91 78 94 75V90C90 93 85 95 78 95C65 95 58 88 58 74V25H43C43 53 40 77 30 95H11C21 77 25 53 25 25C19 25 14 28 12 35Z" fill="var(--ink)"/>
+    <text class="centered" x="64" y="266">pi</text>
   </g>
-  <g class="model">
-    <text x="48" y="73">chat stub-model</text>
-    <rect x="278" y="60" width="88" height="12" rx="3"/>
+  <g>
+    <rect class="stop" x="207" y="62" width="38" height="166" rx="19"/>
+    <path d="M226 85h0M226 145h0M226 205h0" stroke="var(--ink)" stroke-width="14" stroke-linecap="round"/>
+    <text class="centered" x="226" y="266">pi-otel</text>
   </g>
-  <g class="tool">
-    <text x="48" y="109">execute_tool bash</text>
-    <rect x="372" y="96" width="32" height="12" rx="3"/>
-  </g>
-  <g class="model">
-    <text x="48" y="145">chat stub-model</text>
-    <rect x="410" y="132" width="78" height="12" rx="3"/>
+
+  <text x="262" y="67">traces</text>
+  <text x="262" y="127">logs</text>
+  <text x="262" y="187">metrics</text>
+  <text class="centered" x="446" y="110">OTLP</text>
+
+  <g class="receiver">
+    <rect x="500" y="56" width="276" height="178" rx="26" fill="var(--receiver)"/>
+    <rect x="484" y="112" width="38" height="66" rx="19" fill="var(--stop)" stroke="var(--receiver)" stroke-width="7"/>
+    <text class="centered name" x="650" y="140">OpenTelemetry</text>
+    <text class="centered" x="650" y="176">receiver</text>
   </g>
 </svg>

@@ -4,7 +4,7 @@ A [pi](https://pi.dev) extension that sends each pi session to an OpenTelemetry 
 
 Each prompt is one trace, with a span for each model call and each tool call.
 
-![Example trace for one prompt. The invoke_agent pi span contains two calls to stub-model with a bash tool call between them.](docs/trace.svg)
+![A route map: pi connects to pi-otel, which sends traces, logs and metrics over OTLP to an OpenTelemetry receiver.](docs/trace.svg)
 
 ## Install
 
